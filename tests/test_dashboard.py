@@ -16,6 +16,10 @@ def client(monkeypatch):
 
 
 def test_dashboard_serves_same_origin_assets(client):
+    home = client.get("/", follow_redirects=False)
+    assert home.status_code == 307
+    assert home.headers["location"] == "/dashboard"
+
     page = client.get("/dashboard")
     assert page.status_code == 200
     assert "default-src 'self'" in page.headers["content-security-policy"]

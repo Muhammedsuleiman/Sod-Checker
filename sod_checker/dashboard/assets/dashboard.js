@@ -204,7 +204,7 @@ async function runAudit(sample) {
     statusMessage.textContent = "";
     errorMessage.textContent = error instanceof AuditError
       ? error.message
-      : "Could not get an audit result. Check that the local server is running and try again.";
+      : "Could not get an audit result. Check your connection and try again.";
     errorMessage.hidden = false;
   } finally {
     setBusy(false);

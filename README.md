@@ -61,6 +61,12 @@ To demo a new rule, append this entry under `rules:` in [config/rules.yaml](conf
     permissions: [payments.create, payments.release]
 ```
 
+## Deploy to Render
+
+[Deploy to Render](https://render.com/deploy?repo=https%3A%2F%2Fgithub.com%2FMuhammedsuleiman%2FSod-Checker)
+
+Sign in to Render, connect the GitHub repository if prompted, and review and deploy the Blueprint. [render.yaml](render.yaml) configures a free Python web service with a health check at `/health`. Open the resulting service URL to reach the dashboard and click **Try sample data**. The public demo is for synthetic CSVs and requires no Gemini credentials. [Render deploy button documentation](https://render.com/docs/deploy-to-render)
+
 ## Inputs and rules
 
 | Input | Required headers |

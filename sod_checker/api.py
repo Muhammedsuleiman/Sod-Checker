@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Query, Request
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.concurrency import run_in_threadpool
 
@@ -86,6 +86,10 @@ def create_app(rules_path: Path = RULES_PATH, *, note_provider: NoteProvider | N
         "/dashboard/assets", StaticFiles(directory=DASHBOARD_PATH / "assets"),
         name="dashboard-assets",
     )
+
+    @app.get("/", include_in_schema=False)
+    async def home() -> RedirectResponse:
+        return RedirectResponse("/dashboard")
 
     @app.get("/dashboard", include_in_schema=False)
     async def dashboard() -> FileResponse:
