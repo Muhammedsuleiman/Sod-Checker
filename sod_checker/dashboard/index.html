@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#181818">
+  <title>Access audit | SoD Checker</title>
+  <link rel="stylesheet" href="/dashboard/assets/dashboard.css">
+  <script src="/dashboard/assets/dashboard.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <span class="brand"><span class="brand-mark" aria-hidden="true"></span> SoD Checker</span>
+      <a class="docs-link" href="/docs">API docs <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main class="shell">
+    <div class="intro">
+      <h1>Access audit</h1>
+      <p>Check ERP role assignments for permissions that should be kept separate.</p>
+    </div>
+
+    <div class="audit-layout">
+      <section class="panel setup" aria-labelledby="setup-title">
+        <h2 id="setup-title">Audit inputs</h2>
+        <p class="section-caption">Upload two CSV files from the same access export.</p>
+
+        <form id="audit-form" autocomplete="off">
+          <label class="file-label" for="user-roles">User-to-role assignments</label>
+          <div class="file-field">
+            <input type="file" id="user-roles" name="user_roles" accept=".csv,text/csv" aria-describedby="user-file-name" required>
+            <span class="file-button" aria-hidden="true">Choose CSV</span>
+            <span class="file-name" id="user-file-name">No file selected</span>
+          </div>
+
+          <label class="file-label" for="role-permissions">Role-to-permission mapping</label>
+          <div class="file-field">
+            <input type="file" id="role-permissions" name="role_permissions" accept=".csv,text/csv" aria-describedby="role-file-name" required>
+            <span class="file-button" aria-hidden="true">Choose CSV</span>
+            <span class="file-name" id="role-file-name">No file selected</span>
+          </div>
+
+          <label class="notes-option">
+            <span>Include AI remediation notes <small>Requires Gemini configuration.</small></span>
+            <input id="include-notes" type="checkbox" role="switch">
+          </label>
+
+          <button class="button primary" id="run-audit" type="submit" disabled>
+            Run audit <span aria-hidden="true">→</span>
+          </button>
+        </form>
+
+        <div class="sample">
+          <p>Explore the checker with synthetic CSVs and AI notes off.</p>
+          <button class="button secondary" id="run-sample" type="button">
+            Try sample data <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="results-pane" aria-labelledby="results-title">
+        <div class="results-heading">
+          <h2 id="results-title">Audit results</h2>
+          <span id="result-source" class="tag" hidden></span>
+        </div>
+        <p id="audit-status" role="status" class="visually-hidden"></p>
+        <div id="audit-error" role="alert" class="notice error" hidden></div>
+        <div id="empty-results" class="panel empty-state">
+          <div class="empty-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+          <h3 id="empty-title">Ready to audit</h3>
+          <p id="empty-description">Choose both CSV files or try the sample data to see findings and unmapped roles.</p>
+        </div>
+
+        <div id="results" hidden>
+          <dl id="summary" class="summary panel" aria-label="Audit summary"></dl>
+          <p id="completeness" class="notice completeness"></p>
+          <p id="notes-status" class="notice" hidden></p>
+          <section class="panel result-section" aria-labelledby="findings-title">
+            <h3 id="findings-title">Findings</h3>
+            <div id="findings"></div>
+          </section>
+          <section class="panel result-section" aria-labelledby="unmapped-title">
+            <h3 id="unmapped-title">Unmapped roles</h3>
+            <div id="unmapped"></div>
+          </section>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,3 @@
+role_id,permission_id
+PAYMENT_CLERK,payments.create
+PAYMENT_APPROVER,payments.approve

@@ -1,0 +1,7 @@
+rules:
+  - id: SOD-PAY-001
+    title: Create and approve payments
+    severity: high
+    permissions:
+      - payments.create
+      - payments.approve
